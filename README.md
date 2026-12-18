@@ -26,6 +26,15 @@ and the Inverse Read Playbook.
 
 No guaranteed winners. Education/tracking tool. 21+. 1-800-GAMBLER.
 
+## Start here — free tools, open data, newsletter
+
+- **Free CLV + Kelly calculator** (no signup): https://magickingdom33.github.io/reaperoracle-services/clv-calculator/
+- **Open graded-ledger dataset** (aggregates, n= on every row, losses included): [`dataset/`](dataset/README.md)
+- **Newsletter waitlist** (free daily graded recap, losses first): [`NEWSLETTER.md`](NEWSLETTER.md)
+- **x402 Seller Starter Kit** ($29 USDC, free sample inside): [`x402-seller-kit/ORDER.md`](x402-seller-kit/ORDER.md)
+
+Disclosed: these are our own products. No guaranteed winners. 21+. 1-800-GAMBLER.
+
 ---
 
 ## 1. Reaper Claim Verify — x402 API
