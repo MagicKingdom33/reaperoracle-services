@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free CLV Calculator + Kelly Bet Size Calculator | Reaper Oracle</title>
+<meta name="description" content="Free closing line value (CLV) calculator, Kelly criterion bet sizer and American odds converter. No signup. From Reaper Oracle's graded-ledger toolkit.">
+<meta property="og:title" content="Free CLV + Kelly Calculator">
+<meta property="og:description" content="Grade your prices with closing line value and size bets with quarter-Kelly. Free, no signup.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#14202e;background:#f7f9fb}
+h1{font-size:1.7rem}h2{margin-top:2rem}.card{background:#fff;border:1px solid #d8e1ea;border-radius:12px;padding:1.2rem;margin:1rem 0}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600}input{width:100%;padding:.55rem;border:1px solid #b9c7d6;border-radius:8px;font-size:1rem;box-sizing:border-box}
+.out{background:#eef5ff;border-radius:8px;padding:.8rem;margin-top:1rem;white-space:pre-line}.cta{background:#14202e;color:#fff;border-radius:12px;padding:1.2rem}.cta a{color:#8fd0ff}
+small{color:#5a6b7c}.warn{border-left:4px solid #c0392b;padding-left:.8rem}
+</style>
+</head>
+<body>
+<h1>Free CLV Calculator + Kelly Bet Size Calculator</h1>
+<p>By <strong>Reaper Oracle</strong> (our own free tool — disclosure: we sell the full Bettor Toolkit linked below). Closing line value grades whether your <em>prices</em> were good; win/loss only grades what happened. No signup, runs entirely in your browser.</p>
+
+<div class="card">
+<h2>1. Closing Line Value (CLV)</h2>
+<label>Odds you bet (American, e.g. -105 or +150)</label><input id="betOdds" type="number" value="-105">
+<label>Closing odds, same side (American)</label><input id="closeOdds" type="number" value="-120">
+<label>Closing odds, other side (optional, for no-vig CLV)</label><input id="closeOther" type="number" value="100">
+<div class="out" id="clvOut"></div>
+<small>Raw CLV = closing implied % − your implied %. No-vig CLV removes the bookmaker margin from the close first. Sustained positive no-vig CLV is evidence your prices beat the market; one bet proves nothing.</small>
+</div>
+
+<div class="card">
+<h2>2. Kelly Bet Sizer (quarter-Kelly default)</h2>
+<label>Bankroll ($)</label><input id="bank" type="number" value="1000">
+<label>Your honest win probability (%)</label><input id="prob" type="number" value="55" step="0.1">
+<label>American odds</label><input id="kOdds" type="number" value="-110">
+<label>Kelly fraction (0.25 = quarter-Kelly)</label><input id="kFrac" type="number" value="0.25" step="0.05">
+<div class="out" id="kellyOut"></div>
+<small>Kelly assumes your probability is exact — it never is. In our 6,186-row graded ledger, model p .578 graded .516 actual. Shrink your estimate, use fractional Kelly, cap any bet at 2–3% of bankroll. Negative edge = no bet.</small>
+</div>
+
+<div class="card">
+<h2>3. American Odds Converter</h2>
+<label>American odds</label><input id="convOdds" type="number" value="-110">
+<div class="out" id="convOut"></div>
+</div>
+
+<div class="cta">
+<h2>Track every bet, grade every loss</h2>
+<p>Free bet-log spreadsheet (200 bets, profit/CLV/ROI formulas): <a href="https://raw.githubusercontent.com/MagicKingdom33/reaperoracle-services/main/bettor-toolkit/bet-log-lite.csv">bet-log-lite.csv</a></p>
+<p>Full Bettor Toolkit — bet log + Kelly sizer + odds converter + Inverse Read Playbook, 27 USDC: <a href="https://github.com/MagicKingdom33/reaperoracle-services/blob/main/bettor-toolkit/ORDER.md">order page</a></p>
+<p>Open dataset of our graded profile stats (losses included): <a href="../dataset/README.md">dataset</a> · Daily graded recap: <a href="https://bsky.app/profile/reaperoracle.bsky.social">@reaperoracle.bsky.social</a></p>
+</div>
+
+<p class="warn"><strong>Responsible gambling:</strong> education/record-keeping only, not betting advice. No guaranteed winners; past results do not guarantee future results. Bet only what you can afford to lose. 21+ / legal jurisdictions only. Help (US): 1-800-GAMBLER.</p>
+
+<script>
+const imp=o=>o>0?100/(o+100):Math.abs(o)/(Math.abs(o)+100);
+const dec=o=>o>0?1+o/100:1+100/Math.abs(o);
+const pct=x=>(x*100).toFixed(2)+'%';
+function valid(o){return o!==0&&isFinite(o)&&Math.abs(o)>=100}
+function clv(){
+ const b=+betOdds.value,c=+closeOdds.value,o=+closeOther.value;
+ if(!valid(b)||!valid(c)){clvOut.textContent='Enter American odds of -100 or lower / +100 or higher.';return}
+ let s='Your implied probability: '+pct(imp(b))+'\nClosing implied probability: '+pct(imp(c))+'\nRaw CLV: '+pct(imp(c)-imp(b));
+ if(valid(o)){const fair=imp(c)/(imp(c)+imp(o));s+='\nNo-vig closing fair probability: '+pct(fair)+'\nNo-vig CLV: '+pct(fair-imp(b));}
+ clvOut.textContent=s;
+}
+function kelly(){
+ const bankV=+bank.value,p=+prob.value/100,o=+kOdds.value,f=+kFrac.value;
+ if(!valid(o)||p<=0||p>=1){kellyOut.textContent='Check inputs.';return}
+ const b=dec(o)-1,edge=p-imp(o),full=Math.max(0,(b*p-(1-p))/b),stake=bankV*full*f;
+ kellyOut.textContent='Implied (break-even): '+pct(imp(o))+'\nYour edge: '+pct(edge)+'\nFull Kelly: '+pct(full)+' of bankroll\nRecommended stake: $'+stake.toFixed(2)+(edge<=0?'\nNegative edge — no bet.':'');
+}
+function conv(){const o=+convOdds.value;convOut.textContent=valid(o)?('Decimal odds: '+dec(o).toFixed(3)+'\nImplied probability: '+pct(imp(o))+'\nProfit on $100 stake: $'+((dec(o)-1)*100).toFixed(2)):'Enter American odds of -100 or lower / +100 or higher.'}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{clv();kelly();conv()}));
+clv();kelly();conv();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+profile,definition,wins,losses,n,win_rate,notes
+agreement_pool,"model >=58% AND conf >=+0.5 AND zero vetoes",61,45,106,0.575,"Graded ledger Nov 7-Dec 16 2026 (6186 rows total)"
+agreement_cbb_spreads,"agreement pool restricted to CBB spreads",42,23,65,0.646,"Strongest named slice in Dec 17 profile mine"
+agreement_totals,"agreement pool restricted to totals",16,17,33,0.485,"Dead profile - same label opposite value vs CBB spreads"
+model_calibration,"mean stated model probability vs graded hit rate",,,6186,,"stated p 0.578 graded 0.516 actual (Dec 11 mine 5429 rows for calibration figure)"
