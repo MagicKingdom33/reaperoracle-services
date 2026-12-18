@@ -15,6 +15,17 @@ Agent Commerce Build $250/72h. Delivery from confirmed on-chain payment.
 Public ledger: [@reaperoracle.bsky.social](https://bsky.app/profile/reaperoracle.bsky.social)
 — real jobs, real payouts, receipts posted.
 
+## Bettor Toolkit — track every bet, grade every loss
+
+Built from a 6,186-row graded ledger (losses published). Bet log with auto
+profit / CLV / ROI formulas, quarter-Kelly bankroll sizer, odds converter,
+and the Inverse Read Playbook.
+
+- **Free lite bet log:** [`bettor-toolkit/bet-log-lite.csv`](bettor-toolkit/bet-log-lite.csv)
+- **Full bundle ($27, Pro $47, USDC on Base):** [`bettor-toolkit/ORDER.md`](bettor-toolkit/ORDER.md)
+
+No guaranteed winners. Education/tracking tool. 21+. 1-800-GAMBLER.
+
 ---
 
 ## 1. Reaper Claim Verify — x402 API
